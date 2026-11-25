@@ -1,4 +1,5 @@
-import { test, expect } from '../fixtures/test';
+import { test, expect } from '../fixtures/fixtures';
+import { expectVisibleWithText } from '../utils/assertion-helpers';
 
 const docEmail = process.env.DOC_USER_EMAIL!;
 const docPassword = process.env.DOC_USER_PASSWORD!;
@@ -59,10 +60,7 @@ test.describe('Authorization with valid credentials (email and phone)', () => {
 
         await test.step('Verify correct user email in the profile dropdown', async () => {
           await mainPage.header.clickUserIcon();
-          await expect(mainPage.header.userEmail).toBeVisible();
-          await expect(mainPage.header.userEmail).toHaveText(
-            creds.email.toLowerCase(),
-          );
+          await expectVisibleWithText(mainPage.header.userEmail, creds.email.toLowerCase());
         });
 
         await test.step('Log out to reset session', async () => {
