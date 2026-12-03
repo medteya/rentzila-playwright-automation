@@ -68,7 +68,6 @@ test.describe('unit creation flow tests', () => {
             await expect(createUnitPage.producerSelected).toHaveText(unitData.validData.unitProducer);
             await expect(createUnitPage.addressField).not.toHaveText(unitData.addressPlaceholder);
         });
-
     });
 
     test('C393. Trying to proceed without uploading image', async ({ createUnitPage }) => {
@@ -133,5 +132,4 @@ test.describe('unit creation flow tests', () => {
             await checkSelectedTab(2, createUnitPage);
         });
     });
-
 })
