@@ -1,5 +1,6 @@
 import { Locator, Page } from '@playwright/test';
 import { Header } from './components/header-component';
+import { Footer } from './components/footer-component';
 import { LoginForm } from './components/login-form-component';
 import { Footer } from './components/footer-component';
 
@@ -7,13 +8,13 @@ export abstract class BasePage {
   protected readonly page: Page;
   public readonly header: Header;
   public readonly footer: Footer;
-  protected abstract readonly url: string;
   public readonly loginForm: LoginForm;
-
+  protected abstract readonly url: string;
 
   protected constructor(page: Page) {
     this.page = page;
     this.header = new Header(page);
+    this.footer = new Footer(page);
     this.loginForm = new LoginForm(page);
     this.footer = new Footer(page);
   }
