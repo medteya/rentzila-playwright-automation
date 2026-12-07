@@ -143,6 +143,7 @@ export class CreateUnitPage extends BasePage {
     public getTabTextLocator(tabNumberLocator: Locator): Locator {
         return tabNumberLocator.locator('xpath=following-sibling::span[1]');
     }
+
     public async typeInField(fieldLocator: Locator, text: string): Promise<void> {
         await fieldLocator.click();
         await fieldLocator.pressSequentially(text);

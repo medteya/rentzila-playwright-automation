@@ -5,9 +5,6 @@ import { pickRandom, findByName } from '../utils/general-helpers';
 import { categories } from '../test-data/categories';
 import { serviceCategories } from '../test-data/services';
 
-
-
-
 test.describe('Catalog tests', () => {
     const NOT_IN_CATALOG = ['Сільськогосподарська техніка'];
     const catalogCategories = categories.filter(c => !NOT_IN_CATALOG.includes(c.name));
@@ -45,8 +42,8 @@ test.describe('Catalog tests', () => {
                 await expect.poll(() => productsPage.getUrl()).toContain(sub.url);
                 await expect(productsPage.map.mapWindow).toBeVisible();
             });
-        }
-    }
+        };
+    };
 
     test('C559. part 1. Verify "Каталог"', async ({ mainPage, productsPage }) => {
         await test.step('1. "Каталог" button is displayed', async () => {
@@ -76,7 +73,7 @@ test.describe('Catalog tests', () => {
                 await expect.poll(() => productsPage.getUrl()).toContain(category.url);
                 await expect(productsPage.categoryFilter(category.filterTestId)).toBeVisible();
             });
-        }
+        };
     });
 
     test('C559. part 2. Verify "Каталог"', async ({ mainPage, productsPage }) => {
@@ -90,7 +87,7 @@ test.describe('Catalog tests', () => {
 
             for (const c of catalogCategories) {
                 await expect(mainPage.header.catalogCategory(c.name)).toBeVisible();
-            }
+            };
         });
 
         await test.step('8. Verify "Комунальна техніка" subcategories', async () => {
@@ -103,7 +100,7 @@ test.describe('Catalog tests', () => {
 
             for (const c of catalogCategories) {
                 await expect(mainPage.header.catalogCategory(c.name)).toBeVisible();
-            }
+            };
         });
 
         await test.step('12. Verify "Складська техніка" subcategories', async () => {
@@ -119,7 +116,7 @@ test.describe('Catalog tests', () => {
         await test.step('14. Hover "Послуги"', async () => {
             for (const c of serviceCategories) {
                 await expect(mainPage.header.catalogCategory(c.name)).toBeVisible();
-            }
+            };
         });
 
         for (const [i, serviceCategory] of serviceCategories.entries()) {
@@ -127,7 +124,7 @@ test.describe('Catalog tests', () => {
                 await mainPage.header.catalogCategory(serviceCategory.name).hover();
                 await expect(mainPage.header.catalogSubcategoriesList).toBeVisible();
             });
-        }
+        };
 
         const allServices = serviceCategories.flatMap(c =>
             (c.subcategories ?? []).map(s => ({ ...s, category: c.name }))
@@ -148,13 +145,13 @@ test.describe('Catalog tests', () => {
             const service = category.subcategories?.[0];
             if (!service) {
                 throw new Error(`No services for "${category.name}" in test data`);
-            }
+            };
 
             await test.step(`${reopenStep}. "Каталог" and "Послуги" menu are open again`, async () => {
                 await mainPage.header.openCatalogSection(mainPage.header.servicesCatalog);
                 for (const c of serviceCategories) {
                     await expect(mainPage.header.catalogCategory(c.name)).toBeVisible();
-                }
+                };
             });
 
             await test.step(`${reopenStep + 1}. Hover "${category.name}"`, async () => {
@@ -168,6 +165,6 @@ test.describe('Catalog tests', () => {
                 await expect(productsPage.map.mapWindow).toBeVisible();
                 await expect(productsPage.categoryFilter(service.filterTestId)).toBeVisible();
             });
-        }
+        };
     });
 });

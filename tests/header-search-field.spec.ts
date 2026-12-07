@@ -6,7 +6,6 @@ import searchInputs from '../test-data/search-inputs.json';
 import { pickRandom } from '../utils/general-helpers';
 
 test.describe('Search field tests', () => {
-
     test.beforeEach(async ({ mainPage }) => {
         await mainPage.open();
         await expect(mainPage.showOnMap).toBeVisible();
