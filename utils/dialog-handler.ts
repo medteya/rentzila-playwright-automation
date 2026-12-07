@@ -1,15 +1,15 @@
 import { Page, Dialog } from '@playwright/test';
 
 interface DialogOptions {
-  accept?: boolean;        
-  answerText?: string;     
+  accept?: boolean;
+  answerText?: string;
 }
 
 export async function handleDialog(
-        page: Page,
-        action: () => Promise<unknown>,
-        { accept = true, answerText = undefined }: DialogOptions
-    ): Promise<string> {
+  page: Page,
+  action: () => Promise<unknown>,
+  { accept = true, answerText }: DialogOptions = {}
+): Promise<string> {
 
   const dialogPromise = page.waitForEvent('dialog');
 

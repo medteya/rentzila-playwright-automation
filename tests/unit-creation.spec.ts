@@ -43,10 +43,11 @@ test.describe('unit creation flow tests', () => {
             await expectVisibleWithText(createUnitPage.errorText, unitData.errorTexts.samePhotoErr);
             
             await createUnitPage.photoErrCrossBtn.click();
+            await expect(createUnitPage.errorText).toBeHidden();
             await expect(createUnitPage.uploadedImage).toHaveCount(1)
         });
 
-        await test.step('3. Error on same photo upload close on clicking outside the popup', async () => {
+        await test.step('3. Error on same photo upload close on clicking save button', async () => {
             await createUnitPage.uploadImages(unitData.validData.imagePath1);
 
             await expectVisibleWithText(createUnitPage.errorText, unitData.errorTexts.samePhotoErr);
@@ -56,7 +57,7 @@ test.describe('unit creation flow tests', () => {
             await expect(createUnitPage.uploadedImage).toHaveCount(1)
         });
 
-    });    
+    });
 
     test('C401. Verify wrong format image shows an error', async ({ createUnitPage }) => {
         await test.step('1. Fill required fields', async () => {
@@ -70,7 +71,7 @@ test.describe('unit creation flow tests', () => {
         ];
 
         for (const [i, { name, locator }] of closeActions.entries()) {
-            await test.step(`${i + 1}. Error shown and closes on ${name}`, async () => {
+            await test.step(`${i + 2}. Error shown and closes on ${name}`, async () => {
                 await expect(createUnitPage.imageBlocks.first()).toBeVisible();
                 await createUnitPage.uploadImages(unitData.invalidData.webpPath);
 
@@ -192,41 +193,42 @@ test.describe('unit creation flow tests', () => {
     });
 
     test('C489. Verify that user can not proceed without entering a price', async ({ createUnitPage }) => {
-            await test.step('1. Fill required fields', async () => {
-                await expect(createUnitPage.nextBtn).toBeVisible();
-                await createUnitPage.fillDataInRequiredFields(unitData.validData.unitName, unitData.validData.unitProducer, unitData.addressPlaceholder);
-            });
-
-            await test.step('2. Upload image', async () => {
-                await expect(createUnitPage.imageBlocks.first()).toBeVisible();
-                await createUnitPage.uploadImages(unitData.validData.imagePath1);
-
-                await createUnitPage.nextBtn.click();
-            });
-
-            await test.step('3. Pick services', async () => {
-                await expect(createUnitPage.serviceSearchField).toBeVisible();
-                await createUnitPage.typeInField(createUnitPage.serviceSearchField, unitData.serviceName);
-                await expect(createUnitPage.serviceSearchDropdownItems.first()).toBeVisible();
-                await createUnitPage.serviceSearchDropdownItems.first().click();
-
-                await createUnitPage.nextBtn.click();
-            });
-
-            await test.step('4. Verify price field error', async () => {
-                await expect(createUnitPage.priceField).toBeVisible();
-                await createUnitPage.nextBtn.click();
-
-                await expect(createUnitPage.noPriceError).toBeVisible();
-            });
-
-            await test.step('5. Fill price field and redirect to contacts tab', async () => {
-                await expect(createUnitPage.priceField).toBeVisible();
-                await createUnitPage.typeInField(createUnitPage.priceField, unitData.validData.unitPrice);
-                await createUnitPage.nextBtn.click();
-                
-                await expect(createUnitPage.userInfoCompanyType).toBeVisible();   
-                await checkSelectedTab(4, createUnitPage)            
-            });
+        await test.step('1. Fill required fields', async () => {
+            await expect(createUnitPage.nextBtn).toBeVisible();
+            await createUnitPage.fillDataInRequiredFields(unitData.validData.unitName, unitData.validData.unitProducer, unitData.addressPlaceholder);
         });
+
+        await test.step('2. Upload image', async () => {
+            await expect(createUnitPage.imageBlocks.first()).toBeVisible();
+            await createUnitPage.uploadImages(unitData.validData.imagePath1);
+
+            await createUnitPage.nextBtn.click();
+        });
+
+        await test.step('3. Pick services', async () => {
+            await expect(createUnitPage.serviceSearchField).toBeVisible();
+            await createUnitPage.typeInField(createUnitPage.serviceSearchField, unitData.serviceName);
+            await expect(createUnitPage.serviceSearchDropdownItems.first()).toBeVisible();
+            await createUnitPage.serviceSearchDropdownItems.first().click();
+
+            await createUnitPage.nextBtn.click();
+        });
+
+        await test.step('4. Verify price field error', async () => {
+            await expect(createUnitPage.priceField).toBeVisible();
+            await createUnitPage.nextBtn.click();
+
+            await expect(createUnitPage.noPriceError).toBeVisible();
+            await expect(createUnitPage.noPriceError).toHaveText(unitData.errorTexts.requiredField);
+        });
+
+        await test.step('5. Fill price field and redirect to contacts tab', async () => {
+            await expect(createUnitPage.priceField).toBeVisible();
+            await createUnitPage.typeInField(createUnitPage.priceField, unitData.validData.unitPrice);
+            await createUnitPage.nextBtn.click();
+
+            await expect(createUnitPage.userInfoCompanyType).toBeVisible();
+            await checkSelectedTab(4, createUnitPage)
+        });
+    });
 })
