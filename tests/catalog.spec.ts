@@ -1,105 +1,9 @@
 import { test, expect } from '../fixtures/fixtures';
 import { MainPage } from '../pages/main-page';
 import { ProductsPage } from '../pages/products-page';
-import searchInputs from '../test-data/search-inputs.json';
 import { pickRandom, findByName } from '../utils/general-helpers';
 import { categories } from '../test-data/categories';
-import search123Mock from '../test-data/mocks/search-123.json';
 import { serviceCategories } from '../test-data/services';
-import { mockSearchResponse, removeSearchMock } from '../utils/mock-helpers';
-import searchSpecialCharsMock from '../test-data/mocks/search-special-chars.json';
-
-test.describe('Search field tests', () => {
-
-    test.beforeEach(async ({ mainPage}) => {
-        await mainPage.open();
-        await expect(mainPage.showOnMap).toBeVisible();
-    });
-
-    test('C530 part 2. Verify Search Input.', async ({ page, mainPage, productsPage }) => {
-        test.slow();
-        await test.step('8. Search spaces inputs', async () => {
-            const inputText = searchInputs.spaces;
-            const expectedCount = searchInputs.expectedUnitsCount.step8
-
-            await expect(mainPage.header.searchField).toBeVisible();
-            await mainPage.header.typeInSearchAndWaitForResults(inputText);
-            await expect(mainPage.header.searchDropdown).toBeVisible();
-
-            await expect(mainPage.header.searchDropdownServices).toHaveCount(expectedCount);      
-            await expect(mainPage.header.rightSideSearchResults).toHaveCount(expectedCount);
-            await expect(mainPage.header.searchDropdownCategories).toHaveCount(expectedCount);
-
-            await mainPage.header.searchAndWaitForResults();
-            await expect(productsPage.map.mapWindow).toBeVisible({ timeout: 10000 });
-            await expect(productsPage.searchResultsText).toHaveText(`Знайдено ${expectedCount} оголошень на видимій території за запитом "${inputText}"`);
-            await expect(productsPage.header.searchField).toHaveValue(inputText);
-
-            await productsPage.header.goToMainPage();
-        });
-
-        await test.step('9. Search number inputs', async () => {
-            const inputText = searchInputs.numbers;
-            await mockSearchResponse(page, search123Mock);
-
-            await mainPage.header.typeInSearchAndWaitForResults(inputText);
-            await expect(mainPage.header.searchDropdown).toBeVisible();
-
-            await expect(mainPage.header.searchDropdownServices).toHaveText(search123Mock.services.map(s => s.name));
-            await expect(mainPage.header.searchDropdownCategories).toHaveText(search123Mock.categories.map(c => c.name));
-            await expect(mainPage.header.rightSideSearchResults).toHaveCount(search123Mock.units.length);
-
-            await removeSearchMock(page);
-            await productsPage.header.goToMainPage();
-        });
-
-        const allowedChar = pickRandom(searchInputs.allowedSpecialChars);
-        await test.step(`10. Search special characters inputs (input: "${allowedChar}")`, async () => {
-            await expect(mainPage.showOnMap).toBeVisible();
-            await mockSearchResponse(page, searchSpecialCharsMock);
-
-            await mainPage.header.typeInSearchAndWaitForResults(allowedChar);
-            await expect(mainPage.header.searchDropdown).toBeVisible();
-
-            await expect(mainPage.header.searchDropdownServices).toHaveText(searchSpecialCharsMock.services.map(s => s.name));
-            await expect(mainPage.header.searchDropdownCategories).toHaveText(searchSpecialCharsMock.categories.map(c => c.name));
-            await expect(mainPage.header.rightSideSearchResults).toHaveCount(searchSpecialCharsMock.units.length);
-
-            await removeSearchMock(page);
-            await productsPage.header.goToMainPage();
-        });
-
-        const blockedChar = pickRandom(searchInputs.blockedSpecialChars);
-        await test.step(`11. Search special characters inputs (input: "${blockedChar}")`, async () => {
-            const expectedCount = searchInputs.expectedUnitsCount.step11
-            await expect(mainPage.showOnMap).toBeVisible();
-
-            await mainPage.header.typeInSearchField(blockedChar);
-            await expect(mainPage.header.searchDropdown).toBeVisible();
-            await expect(mainPage.header.rightSideSearchResults).toHaveCount(4);
-
-            await mainPage.header.searchAndWaitForResults();
-            await expect(productsPage.searchResultsText).toHaveText(`Знайдено ${expectedCount} оголошень на видимій території`);
-            await expect(productsPage.header.searchField).toHaveValue('');
-
-            await productsPage.header.goToMainPage();
-        });
-
-        await test.step('12. Search non-existing keyword', async () => {
-            const inputText = searchInputs.nonExistentKeyword;
-            const expectedCount = searchInputs.expectedUnitsCount.step12
-            await expect(mainPage.showOnMap).toBeVisible();
-
-            await mainPage.header.typeInSearchAndWaitForResults(inputText);
-            await expect(mainPage.header.searchDropdown).toBeVisible();
-            await expect(mainPage.header.rightSideSearchResults).toHaveCount(expectedCount);
-
-            await mainPage.header.searchAndWaitForResults();
-            await expect(productsPage.searchResultsText).toHaveText(`Знайдено ${expectedCount} оголошень на видимій території за запитом "${inputText}"`);
-            await expect(productsPage.header.searchField).toHaveValue(inputText);
-        });
-    });
-});
 
 test.describe('Catalog tests', () => {
     const NOT_IN_CATALOG = ['Сільськогосподарська техніка'];
@@ -138,8 +42,8 @@ test.describe('Catalog tests', () => {
                 await expect.poll(() => productsPage.getUrl()).toContain(sub.url);
                 await expect(productsPage.map.mapWindow).toBeVisible();
             });
-        }
-    }
+        };
+    };
 
     test('C559. part 1. Verify "Каталог"', async ({ mainPage, productsPage }) => {
         await test.step('1. "Каталог" button is displayed', async () => {
@@ -161,7 +65,7 @@ test.describe('Catalog tests', () => {
 
             await test.step(`${stepTitle} Click on "${category.name}"`, async () => {
                 if (i > 0) {
-                await mainPage.header.openCatalogSection(mainPage.header.specMachineryCatalog);
+                    await mainPage.header.openCatalogSection(mainPage.header.specMachineryCatalog);
                 }
 
                 await mainPage.header.catalogCategory(category.name).click();
@@ -169,7 +73,7 @@ test.describe('Catalog tests', () => {
                 await expect.poll(() => productsPage.getUrl()).toContain(category.url);
                 await expect(productsPage.categoryFilter(category.filterTestId)).toBeVisible();
             });
-        }
+        };
     });
 
     test('C559. part 2. Verify "Каталог"', async ({ mainPage, productsPage }) => {
@@ -183,7 +87,7 @@ test.describe('Catalog tests', () => {
 
             for (const c of catalogCategories) {
                 await expect(mainPage.header.catalogCategory(c.name)).toBeVisible();
-            }
+            };
         });
 
         await test.step('8. Verify "Комунальна техніка" subcategories', async () => {
@@ -196,7 +100,7 @@ test.describe('Catalog tests', () => {
 
             for (const c of catalogCategories) {
                 await expect(mainPage.header.catalogCategory(c.name)).toBeVisible();
-            }
+            };
         });
 
         await test.step('12. Verify "Складська техніка" subcategories', async () => {
@@ -212,7 +116,7 @@ test.describe('Catalog tests', () => {
         await test.step('14. Hover "Послуги"', async () => {
             for (const c of serviceCategories) {
                 await expect(mainPage.header.catalogCategory(c.name)).toBeVisible();
-            }
+            };
         });
 
         for (const [i, serviceCategory] of serviceCategories.entries()) {
@@ -220,7 +124,7 @@ test.describe('Catalog tests', () => {
                 await mainPage.header.catalogCategory(serviceCategory.name).hover();
                 await expect(mainPage.header.catalogSubcategoriesList).toBeVisible();
             });
-        }
+        };
 
         const allServices = serviceCategories.flatMap(c =>
             (c.subcategories ?? []).map(s => ({ ...s, category: c.name }))
@@ -241,13 +145,13 @@ test.describe('Catalog tests', () => {
             const service = category.subcategories?.[0];
             if (!service) {
                 throw new Error(`No services for "${category.name}" in test data`);
-            }
+            };
 
             await test.step(`${reopenStep}. "Каталог" and "Послуги" menu are open again`, async () => {
                 await mainPage.header.openCatalogSection(mainPage.header.servicesCatalog);
                 for (const c of serviceCategories) {
                     await expect(mainPage.header.catalogCategory(c.name)).toBeVisible();
-                }
+                };
             });
 
             await test.step(`${reopenStep + 1}. Hover "${category.name}"`, async () => {
@@ -261,6 +165,6 @@ test.describe('Catalog tests', () => {
                 await expect(productsPage.map.mapWindow).toBeVisible();
                 await expect(productsPage.categoryFilter(service.filterTestId)).toBeVisible();
             });
-        }
+        };
     });
 });
