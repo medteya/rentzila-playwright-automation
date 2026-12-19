@@ -1,4 +1,4 @@
-import { test as base } from '@playwright/test';
+import { test as base, expect } from '@playwright/test';
 import { MainPage } from '../pages/main-page';
 import { ProductsPage } from '../pages/products-page';
 import { CreateUnitPage } from '../pages/create-unit-page';
@@ -8,6 +8,7 @@ import { TendersPage } from '../pages/tenders-page';
 type Fixtures = {
     mainPage: MainPage;
     productsPage: ProductsPage;
+    productsPageViaMap: ProductsPage;
     createUnitPage: CreateUnitPage;
     profilePage: ProfilePage;
     tendersPage: TendersPage;
@@ -40,6 +41,14 @@ export const test = base.extend<Fixtures>({
         await use(new ProductsPage(page));
     },
 
+    productsPageViaMap: async ({ mainPage, productsPage }, use) => {
+        await mainPage.open();
+        await expect(mainPage.showOnMap).toBeVisible();
+        await mainPage.showOnMap.click();
+        await productsPage.waitForLoaded();
+        await use(productsPage);
+    },
+
     createUnitPage: async ({ page }, use) => {
         await use(new CreateUnitPage(page));
     },
@@ -53,4 +62,4 @@ export const test = base.extend<Fixtures>({
     },
 });
 
-export { expect } from '@playwright/test';
+export { expect };

@@ -1,15 +1,7 @@
 import { test, expect } from '../fixtures/fixtures';
 
 test.describe('Map tests', () => {
-    test.beforeEach(async ({ mainPage, productsPage }) => {
-        await mainPage.open();
-        await expect(mainPage.showOnMap).toBeVisible();
-        await mainPage.showOnMap.click();
-        await expect(productsPage.map.mapWindow).toBeVisible({ timeout: 10000 });
-        await expect(productsPage.map.regions.first()).toBeVisible();
-    });
-
-    test('C481 Switching from map to list.', async ({ productsPage }) => {
+    test('C481 Switching from map to list.', async ({ productsPageViaMap: productsPage }) => {
         await expect(productsPage.map.showAsListBtn).toBeVisible();
         await productsPage.map.showAsListBtn.click();
 
@@ -19,7 +11,7 @@ test.describe('Map tests', () => {
         await expect(productsPage.map.mapWindow).toBeVisible();
     });
 
-    test('C501 Zoom in and out on the map.', async ({ productsPage }) => {
+    test('C501 Zoom in and out on the map.', async ({ productsPageViaMap: productsPage }) => {
         await test.step('1. Zoom in/out with mouse wheel', async () => {
             let before = await productsPage.map.getRegionWidth();
             await productsPage.map.scrollZoom(-110);
