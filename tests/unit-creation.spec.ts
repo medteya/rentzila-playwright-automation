@@ -51,7 +51,19 @@ test.describe('unit creation flow tests', () => {
             await createUnitPage.uploadImages(unitData.validData.imagePath1);
 
             await expectVisibleWithText(createUnitPage.errorText, unitData.errorTexts.samePhotoErr);
-            
+
+            await expect(createUnitPage.saveBtn).toHaveText(unitData.buttonNames.saveBtn);
+            await createUnitPage.saveBtn.click();
+
+            await expect(createUnitPage.errorText).toBeHidden();
+            await expect(createUnitPage.uploadedImage).toHaveCount(1)
+        });
+
+        await test.step('4. Error on same photo upload close on clicking outside the popup', async () => {
+            await createUnitPage.uploadImages(unitData.validData.imagePath1);
+
+            await expectVisibleWithText(createUnitPage.errorText, unitData.errorTexts.samePhotoErr);
+
             await createUnitPage.backgroundOutsidePopup.click();
             await expect(createUnitPage.errorText).toBeHidden();
             await expect(createUnitPage.uploadedImage).toHaveCount(1)
