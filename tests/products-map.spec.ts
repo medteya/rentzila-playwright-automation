@@ -1,9 +1,7 @@
 import { test, expect } from '../fixtures/fixtures';
 
 test.describe('Map tests', () => {
-
     test.beforeEach(async ({ mainPage, productsPage }) => {
-
         await mainPage.open();
         await expect(mainPage.showOnMap).toBeVisible();
         await mainPage.showOnMap.click();
@@ -49,5 +47,5 @@ test.describe('Map tests', () => {
             await productsPage.map.waitForZoomEnd();
             await expect(productsPage.map.zoomOutBtn).toHaveAttribute('aria-disabled', 'true');
         });
-    })
+    });
 });
