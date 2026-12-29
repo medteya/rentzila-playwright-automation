@@ -1,4 +1,4 @@
-import { test, expect } from '../fixtures/test';
+import { test, expect } from '../fixtures/fixtures';
 import {
   validEmail,
   validPassword,

@@ -25,5 +25,12 @@ export default defineConfig(
   {
     ...playwright.configs['flat/recommended'],
     files: ['tests/**/*.ts'],
+    rules: {
+      ...playwright.configs['flat/recommended'].rules,
+      'playwright/expect-expect': [
+        'warn',
+        { assertFunctionNames: ['expectVisibleWithText'] },
+      ],
+    },
   },
 );

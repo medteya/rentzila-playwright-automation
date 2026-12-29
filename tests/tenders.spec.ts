@@ -1,4 +1,5 @@
-import { test, expect } from '../fixtures/test';
+import { test, expect } from '../fixtures/fixtures';
+import { expectVisibleWithText } from '../utils/assertion-helpers';
 
 test('C260: View and verify tenders in the list and card details', async ({
   page,
@@ -13,8 +14,7 @@ test('C260: View and verify tenders in the list and card details', async ({
   });
 
   await test.step('Verify header count matches actual rendered cards', async () => {
-    await expect(tendersPage.tendersCount).toBeVisible();
-    await expect(tendersPage.tendersCount).toHaveText(/Знайдено \d+ /);
+    await expectVisibleWithText(tendersPage.tendersCount, /Знайдено \d+ /);
 
     const countText = await tendersPage.tendersCount.textContent();
     const match = countText?.match(/\d+/);

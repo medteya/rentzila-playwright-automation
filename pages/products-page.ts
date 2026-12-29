@@ -1,4 +1,4 @@
-import { Locator, Page } from '@playwright/test';
+import { expect, Locator, Page } from '@playwright/test';
 import { BasePage } from './base-page';
 import { MapComponent } from './components/map-component';
 
@@ -67,5 +67,51 @@ export class ProductsPage extends BasePage {
 
   public categoryFilter(testId: string): Locator {
     return this.page.getByTestId(testId);
+  }
+
+  async waitForLoaded(): Promise<void> {
+    await expect(this.map.mapWindow).toBeVisible({ timeout: 10000 });
+    await expect(this.map.regions.first()).toBeVisible();
+  }
+
+  public get minPriceInput(): Locator {
+    return this.page.locator('input[type="number"][data-testid="input"]');
+  }
+
+  public get maxPriceInput(): Locator {
+    return this.page.locator('input[type="number"][data-testid="input2"]');
+  }
+
+  public get regionExpander(): Locator {
+    return this.page
+      .getByText('Областi', { exact: true })
+      .locator('..')
+      .getByTestId('filterCaption');
+  }
+
+  public get allUkraineRegionCheckbox(): Locator {
+    return this.page.locator('#all');
+  }
+
+  public regionCheckbox(region: string): Locator {
+    return this.page.getByTestId(region);
+  }
+
+  public selectedFilter(filterTestId: string): Locator {
+    return this.resetFilters.locator('..').getByTestId(filterTestId);
+  }
+
+  async selectCategory(category: string): Promise<void> {
+    await this.page
+      .getByTestId('firstCategoryLabel')
+      .getByText(category, { exact: true })
+      .click();
+  }
+
+  async selectSubcategory(subcategory: string): Promise<void> {
+    await this.page
+      .getByTestId('checkLabel')
+      .getByText(subcategory, { exact: true })
+      .click();
   }
 }

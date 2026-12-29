@@ -1,4 +1,4 @@
-import { test, expect } from '../fixtures/test';
+import { test, expect } from '../fixtures/fixtures';
 
 test('C214: Verify footer visibility labels, links, and navigation sequence', async ({
   page,

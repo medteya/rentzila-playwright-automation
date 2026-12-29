@@ -1,4 +1,4 @@
-import { test, expect } from '../fixtures/test';
+import { test, expect } from '../fixtures/fixtures';
 import { servicesTabs } from '../test-data/service-items';
 import { equipmentTabs } from '../test-data/equipment-items';
 
