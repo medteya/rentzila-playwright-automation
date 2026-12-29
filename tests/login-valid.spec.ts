@@ -26,7 +26,6 @@ test.describe('Authorization with valid credentials (email and phone)', () => {
 
   test('C201: Authorization with valid email and password', async ({
     mainPage,
-    profilePage,
   }) => {
     for (const [index, creds] of testCredentials.entries()) {
       await test.step(`Verify login and password toggle with ${creds.caseType}`, async () => {

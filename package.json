@@ -1,5 +1,5 @@
 {
-  "name": "playwright-automation",
+  "name": "rentzila-playwright-automation",
   "version": "1.0.0",
   "main": "index.js",
   "scripts": {
@@ -10,26 +10,32 @@
     "test:chromium": "playwright test --project=chromium",
     "report": "playwright show-report",
     "lint": "eslint .",
-    "lint:fix": "eslint . --fix"
+    "lint:fix": "eslint . --fix",
+    "allure:generate": "allure generate allure-results --clean",
+    "allure:open": "allure open allure-report"
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/AnnMyroshnichenko/playwright-automation.git"
+    "url": "git+https://github.com/medteya/rentzila-playwright-automation.git"
   },
   "keywords": [],
-  "author": "Daria Yurchenko, Anna Myroshnichenko, Mykyta Danylchenko, Oleh Olynskyi",
+  "author": "Daria Yurchenko, Mykyta Danylchenko",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/AnnMyroshnichenko/playwright-automation/issues"
+    "url": "https://github.com/medteya/rentzila-playwright-automation/issues"
   },
-  "homepage": "https://github.com/AnnMyroshnichenko/playwright-automation#readme",
+  "homepage": "https://github.com/medteya/rentzila-playwright-automation#readme",
   "description": "",
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.63.0",
     "@types/node": "^26.6.4",
+    "allure-commandline": "^2.46.2",
+    "allure-playwright": "^3.15.0",
     "dotenv": "^18.0.9",
     "eslint": "^10.11.0",
+    "eslint-plugin-playwright": "^2.12.2",
+    "globals": "^17.15.0",
     "prettier": "^3.9.9",
     "typescript-eslint": "^8.71.0"
   }
